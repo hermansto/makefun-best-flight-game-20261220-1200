@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vespera Nightwing — Midnight Archipelago Flight Simulator</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="stage">
+    <canvas id="flightCanvas" aria-label="Vespera Nightwing flight simulator view"></canvas>
+
+    <div id="briefingModal" class="overlay">
+      <div class="panel-card">
+        <div class="eyebrow">VESPERA ARCHIPELAGO · NOCTURNAL OPERATIONS</div>
+        <h1>VESPERA NIGHTWING</h1>
+        <p class="subtitle">Fly the NW-7 twin-engine courier from Port Vespera Runway 09 across moonlit harbors and active Mount Vespera, then land at Caldera Bay Runway 27 before fuel runs dry.</p>
+
+        <div class="mission-select" role="group" aria-label="Select mission">
+          <button id="mission1Btn" class="mission-btn active" type="button">
+            <span class="m-key">[1]</span>
+            <span class="m-title">NIGHT MAIL CIRCUIT</span>
+            <span class="m-desc">Standard fuel · 8 rings · Harbor pass &amp; Caldera approach to RWY 27</span>
+          </button>
+          <button id="mission2Btn" class="mission-btn" type="button">
+            <span class="m-key">[2]</span>
+            <span class="m-title">CALDERA LOW-LEVEL RUN</span>
+            <span class="m-desc">Tighter fuel · Fast ridge rings hugging Mount Vespera lava rim &amp; low harbor gates</span>
+          </button>
+        </div>
+
+        <div class="controls-grid">
+          <div><kbd>W</kbd> / <kbd>S</kbd> Throttle + / -</div>
+          <div><kbd>↑</kbd> / <kbd>↓</kbd> Pitch down / up</div>
+          <div><kbd>←</kbd> / <kbd>→</kbd> Roll bank left / right</div>
+          <div><kbd>A</kbd> / <kbd>D</kbd> Rudder yaw left / right</div>
+          <div><kbd>G</kbd> Landing gear up / down</div>
+          <div><kbd>B</kbd> Wheel &amp; airbrake toggle</div>
+          <div><kbd>C</kbd> Camera: Chase / Cockpit</div>
+          <div><kbd>P</kbd> / <kbd>Esc</kbd> Pause · <kbd>R</kbd> Restart · <kbd>M</kbd> Audio</div>
+          <div><kbd>Mouse</kbd> Hold left button &amp; drag to steer smoothly</div>
+          <div><kbd>Space</kbd> Quick takeoff roll / Launch sortie</div>
+        </div>
+
+        <div class="action-row">
+          <button id="launchBtn" class="primary-btn" type="button">LAUNCH SORTIE (SPACE)</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pauseModal" class="overlay hidden">
+      <div class="panel-card compact">
+        <div class="eyebrow">FLIGHT PAUSED</div>
+        <h2>SORTIE ON HOLD</h2>
+        <div class="action-row column">
+          <button id="resumeBtn" class="primary-btn" type="button">RESUME FLIGHT (P)</button>
+          <button id="restartBtn" class="secondary-btn" type="button">RESTART SORTIE (R)</button>
+          <button id="briefingBtn" class="secondary-btn" type="button">MISSION BRIEFING</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="debriefModal" class="overlay hidden">
+      <div class="panel-card">
+        <div id="debriefEyebrow" class="eyebrow">SORTIE DEBRIEF</div>
+        <h2 id="debriefTitle">CALDERA BAY — RUNWAY 27</h2>
+        <p id="debriefReason" class="subtitle"></p>
+        <div id="debriefStats" class="stats-grid"></div>
+        <div class="action-row">
+          <button id="flyAgainBtn" class="primary-btn" type="button">FLY AGAIN (R)</button>
+          <button id="switchMissionBtn" class="secondary-btn" type="button">CHANGE MISSION</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
