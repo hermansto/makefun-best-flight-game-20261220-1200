@@ -1,4 +1,6 @@
-// Procedural WebAudio sound engine for Vespera Nightwing (zero external assets).
+// Procedural WebAudio sound engine for Vespera Nightwing v2 (zero external assets):
+// twin-turbine drone, cabin airflow, ring chimes, cargo drop hiss, flaps servo,
+// radio squawk, caution warnings, crash impact, and touchdown fanfare.
 
 export class FlightAudio {
   constructor() {
@@ -24,7 +26,6 @@ export class FlightAudio {
         this.master.gain.value = 0.24;
         this.master.connect(this.ctx.destination);
 
-        // Twin-turbine harmonic hum
         this.engineOsc = this.ctx.createOscillator();
         this.engineOsc.type = 'sawtooth';
         this.engineOsc.frequency.value = 86;
@@ -35,7 +36,6 @@ export class FlightAudio {
         this.engineSub = this.ctx.createOscillator();
         this.engineSub.type = 'triangle';
         this.engineSub.frequency.value = 44;
-
         this.engineGain = this.ctx.createGain();
         this.engineGain.gain.value = 0.0;
 
@@ -44,7 +44,6 @@ export class FlightAudio {
         engFilter.connect(this.engineGain);
         this.engineGain.connect(this.master);
 
-        // Filtered white noise for cabin airflow
         const len = this.ctx.sampleRate * 2;
         const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
         const data = buf.getChannelData(0);
@@ -57,7 +56,6 @@ export class FlightAudio {
         this.windFilter.type = 'bandpass';
         this.windFilter.frequency.value = 420;
         this.windFilter.Q.value = 0.9;
-
         this.windGain = this.ctx.createGain();
         this.windGain.gain.value = 0.0;
 
@@ -72,7 +70,7 @@ export class FlightAudio {
       if (this.ctx.state === 'suspended') this.ctx.resume();
       this.started = true;
     } catch {
-      // Headless or restricted audio context
+      // Ignore restricted headless audio context
     }
   }
 
@@ -83,16 +81,16 @@ export class FlightAudio {
     }
   }
 
-  updateFlight(throttle, speedKts, flying) {
+  updateFlight(throttle, speedKts, flying, ashExposure = 0) {
     if (!this.started || !this.ctx || !this.enabled) return;
     const now = this.ctx.currentTime;
     const active = flying ? 1 : 0.25;
-    const baseFreq = 58 + throttle * 88 + speedKts * 0.22;
+    const baseFreq = 58 + throttle * 88 + speedKts * 0.22 - ashExposure * 8;
     this.engineOsc.frequency.setTargetAtTime(baseFreq, now, 0.08);
     this.engineSub.frequency.setTargetAtTime(baseFreq * 0.502, now, 0.08);
     this.engineGain.gain.setTargetAtTime((0.04 + throttle * 0.14) * active, now, 0.08);
-    this.windFilter.frequency.setTargetAtTime(240 + speedKts * 5.2, now, 0.1);
-    this.windGain.gain.setTargetAtTime(Math.min(0.22, (speedKts / 210) * 0.16) * active, now, 0.1);
+    this.windFilter.frequency.setTargetAtTime(240 + speedKts * 5.2 + ashExposure * 240, now, 0.1);
+    this.windGain.gain.setTargetAtTime(Math.min(0.26, (speedKts / 210) * 0.16 + ashExposure * 0.08) * active, now, 0.1);
   }
 
   playRingChime(index) {
@@ -112,6 +110,39 @@ export class FlightAudio {
       g.connect(this.master);
       osc.start(now + i * 0.055);
       osc.stop(now + i * 0.055 + 0.36);
+    });
+  }
+
+  playCargoDrop() {
+    if (!this.started || !this.ctx || !this.enabled) return;
+    const now = this.ctx.currentTime;
+    const osc = this.ctx.createOscillator();
+    const g = this.ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(280, now);
+    osc.frequency.exponentialRampToValueAtTime(110, now + 0.24);
+    g.gain.setValueAtTime(0.16, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+    osc.connect(g);
+    g.connect(this.master);
+    osc.start(now);
+    osc.stop(now + 0.28);
+  }
+
+  playRadioSquawk() {
+    if (!this.started || !this.ctx || !this.enabled) return;
+    const now = this.ctx.currentTime;
+    [820, 610].forEach((freq, i) => {
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + i * 0.075);
+      g.gain.setValueAtTime(0.07, now + i * 0.075);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.06);
+      osc.connect(g);
+      g.connect(this.master);
+      osc.start(now + i * 0.075);
+      osc.stop(now + i * 0.075 + 0.07);
     });
   }
 
