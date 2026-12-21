@@ -1,6 +1,6 @@
 [
-  { "name": "1-chase-night-archipelago.jpg", "query": "?shot=cover&seed=20261220" },
-  { "name": "2-cockpit-lit-instruments.jpg", "query": "?shot=cockpit&seed=20261220" },
-  { "name": "3-caldera-harbor-rings.jpg", "query": "?shot=caldera&seed=20261220" },
-  { "name": "4-final-approach-runway.jpg", "query": "?shot=approach&seed=20261220" }
+  { "name": "1-cover-icing-accretion-boots.jpg", "query": "?shot=cover&sortie=142" },
+  { "name": "2-cockpit-deice-thermal-decision.jpg", "query": "?shot=cockpit&sortie=142" },
+  { "name": "3-stall-consequence-warm-descent.jpg", "query": "?shot=consequence&sortie=142" },
+  { "name": "4-landing-glacier-sortie-complete.jpg", "query": "?shot=landing&sortie=142" }
 ]

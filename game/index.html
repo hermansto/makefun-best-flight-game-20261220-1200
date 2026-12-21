@@ -3,76 +3,53 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vespera Nightwing — Ashline Courier &amp; Nocturnal Flight Simulator</title>
+  <title>FROSTHAUL — Per-Surface Wing Icing &amp; De-Ice Boots (480 Sorties)</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <div id="stage">
-    <canvas id="flightCanvas" aria-label="Vespera Nightwing flight simulator view"></canvas>
+    <canvas id="flightCanvas" aria-label="FROSTHAUL Arctic Icing Flight Simulator"></canvas>
+
     <div id="briefingModal" class="overlay">
       <div class="panel-card wide">
-        <div class="eyebrow">VESPERA ARCHIPELAGO · NOCTURNAL COURIER OPERATIONS v2</div>
-        <h1>VESPERA NIGHTWING</h1>
-        <p class="subtitle">Choose an airframe and nocturnal sortie. Manage cargo weight, flaps, crosswinds, volcanic ash hazards, emergency ballast drops, and real-time tactical divert decisions across 3 illuminated strips.</p>
+        <div class="eyebrow">ARCTIC AIR CORPS · 480-SORTIE ICING GENERATOR · 6 × 4 × 5 × 4</div>
+        <h1>FROSTHAUL: WING ICING &amp; DE-ICE BOOTS</h1>
+        <p class="subtitle">
+          Fly 480 deterministic Arctic sorties through supercooled icing fronts. Per-surface ice builds on wings, tail, cowling, and canopy — cutting lift and spiking live stall speed by +20 KT. Trigger pneumatic <strong>De-Ice Boots [E]</strong>, descend into the <strong>+3°C Warm Inversion Slot</strong>, or divert early.
+        </p>
 
-        <div class="section-label">1 · SELECT AIRFRAME</div>
-        <div class="airframe-select" role="group" aria-label="Select aircraft">
-          <button id="afKestrel" class="airframe-btn active" type="button">
-            <span class="af-key">[1]</span>
-            <span class="af-title">NW-7 KESTREL</span>
-            <span class="af-desc">Twin Turboprop Cargo · 6 crates · Balanced</span>
-          </button>
-          <button id="afPetrel" class="airframe-btn" type="button">
-            <span class="af-key">[2]</span>
-            <span class="af-title">NW-9 PETREL</span>
-            <span class="af-desc">STOL Island Amphib · 8 crates · Short-field</span>
-          </button>
-          <button id="afAlbatross" class="airframe-btn" type="button">
-            <span class="af-key">[3]</span>
-            <span class="af-title">NX-4 ALBATROSS</span>
-            <span class="af-desc">Fast Ridge Jet · 4 crates · High speed</span>
-          </button>
+        <div class="section-label">1 · SORTIE GENERATOR MATRIX (CLICK COMBINATION OR PICK ANY 0001–0480)</div>
+        <div class="gen-grid">
+          <div>
+            <span class="gen-col-title">AIRFRAME (6)</span>
+            <div id="airframeList" class="chip-list"></div>
+          </div>
+          <div>
+            <span class="gen-col-title">ICING FRONT (4)</span>
+            <div id="frontList" class="chip-list"></div>
+          </div>
+          <div>
+            <span class="gen-col-title">PAYLOAD (5)</span>
+            <div id="payloadList" class="chip-list"></div>
+          </div>
+          <div>
+            <span class="gen-col-title">WIND REGIME (4)</span>
+            <div id="windList" class="chip-list"></div>
+          </div>
         </div>
 
-        <div class="section-label">2 · SELECT NIGHT SORTIE (6 MISSIONS · 3 WEATHER MODES)</div>
-        <div class="mission-select" role="group" aria-label="Select sortie">
-          <button id="mission0Btn" class="mission-btn active" type="button">
-            <span class="m-key">1</span>
-            <span class="m-title">ASHLINE EXPRESS</span>
-            <span class="m-desc">Ash Squall · 4 crates · Decision: Push RWY 27 vs Divert Beacon Reef</span>
-          </button>
-          <button id="mission1Btn" class="mission-btn" type="button">
-            <span class="m-key">2</span>
-            <span class="m-title">CALDERA LOW-LEVEL</span>
-            <span class="m-desc">Moonlit · Ridge sprint over lava rim &amp; harbor gates</span>
-          </button>
-          <button id="mission2Btn" class="mission-btn" type="button">
-            <span class="m-key">3</span>
-            <span class="m-title">HARBOR MED-EVAC</span>
-            <span class="m-desc">28 kt Crosswind · 6 heavy relief crates to RWY 27</span>
-          </button>
-          <button id="mission3Btn" class="mission-btn" type="button">
-            <span class="m-key">4</span>
-            <span class="m-title">BEACON REEF FERRY</span>
-            <span class="m-desc">Moonlit · Short-field landing on 270 m Beacon Strip RWY 01</span>
-          </button>
-          <button id="mission4Btn" class="mission-btn" type="button">
-            <span class="m-key">5</span>
-            <span class="m-title">VOLCANIC RELIEF</span>
-            <span class="m-desc">Ash Squall · Max 6-crate grid run · Emergency drop tested</span>
-          </button>
-          <button id="mission5Btn" class="mission-btn" type="button">
-            <span class="m-key">6</span>
-            <span class="m-title">MIDNIGHT DASH</span>
-            <span class="m-desc">Moonlit · High-speed Albatross sprint across outer cays</span>
-          </button>
+        <div class="sortie-bar">
+          <button id="prevSortieBtn" class="mini-btn" type="button">◀ PREV</button>
+          <div id="sortieSummary" class="sortie-summary">SORTIE FH-0142 / 0480</div>
+          <button id="nextSortieBtn" class="mini-btn" type="button">NEXT ▶</button>
+          <button id="randSortieBtn" class="mini-btn accent" type="button">RANDOM SORTIE</button>
         </div>
 
         <div class="controls-grid">
           <div><kbd>W</kbd>/<kbd>S</kbd> Throttle · <kbd>↑↓←→</kbd> Pitch &amp; Roll · <kbd>A</kbd>/<kbd>D</kbd> Rudder</div>
-          <div><kbd>F</kbd> Flaps (0° / 15° / 30°) · <kbd>G</kbd> Gear · <kbd>B</kbd> Brakes</div>
-          <div><kbd>Space</kbd> Drop emergency cargo crate · <kbd>1</kbd>/<kbd>2</kbd> Tactical Decision</div>
+          <div><kbd>E</kbd> De-Ice Boots · <kbd>H</kbd> Windshield Heat · <kbd>F</kbd> Flaps · <kbd>G</kbd> Gear · <kbd>B</kbd> Brakes</div>
+          <div><kbd>1</kbd> Push Glacier RWY 22 · <kbd>2</kbd> Divert Fjord Reef RWY 09 · <kbd>Space</kbd> Drop Cargo</div>
           <div><kbd>C</kbd> Chase / Cockpit · <kbd>P</kbd> Pause · <kbd>R</kbd> Restart · <kbd>M</kbd> Audio · <kbd>Mouse</kbd> Steer</div>
         </div>
 
@@ -89,7 +66,8 @@
         <div class="action-row column">
           <button id="resumeBtn" class="primary-btn" type="button">RESUME FLIGHT (P)</button>
           <button id="restartBtn" class="secondary-btn" type="button">RESTART SORTIE (R)</button>
-          <button id="briefingBtn" class="secondary-btn" type="button">MISSION &amp; AIRFRAME BRIEFING</button>
+          <button id="nextSortiePauseBtn" class="secondary-btn" type="button">LOAD NEXT SORTIE (OF 480)</button>
+          <button id="briefingBtn" class="secondary-btn" type="button">480-SORTIE GENERATOR</button>
         </div>
       </div>
     </div>
@@ -97,12 +75,13 @@
     <div id="debriefModal" class="overlay hidden">
       <div class="panel-card">
         <div id="debriefEyebrow" class="eyebrow">SORTIE DEBRIEF · FLIGHT RECORDER</div>
-        <h2 id="debriefTitle">CALDERA BAY — RUNWAY 27</h2>
+        <h2 id="debriefTitle">SORTIE COMPLETE</h2>
         <p id="debriefReason" class="subtitle"></p>
         <div id="debriefStats" class="stats-grid"></div>
         <div class="action-row">
-          <button id="flyAgainBtn" class="primary-btn" type="button">FLY AGAIN (R)</button>
-          <button id="switchMissionBtn" class="secondary-btn" type="button">CHANGE SORTIE / AIRFRAME</button>
+          <button id="flyAgainBtn" class="primary-btn" type="button">RETRY SORTIE (R)</button>
+          <button id="nextSortieDebriefBtn" class="primary-btn" type="button">NEXT SORTIE</button>
+          <button id="switchMissionBtn" class="secondary-btn" type="button">GENERATOR MATRIX</button>
         </div>
       </div>
     </div>

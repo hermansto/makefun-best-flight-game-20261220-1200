@@ -1,5 +1,5 @@
-// Vespera Nightwing deterministic game builder (Node 22+, standard library only).
-// Copies static offline files from game/ and real browser renders from screenshots/
+// FROSTHAUL deterministic game builder (Node 22+, standard library only).
+// Copies offline static files from game/ and live Chrome renders from screenshots/
 // into MAKEFUN_OUTPUT_DIR (default /output) and writes makefun/dossier/v1 via buildDossier.
 
 import {
@@ -49,7 +49,7 @@ const entryCaps: DossierCaps = {
 try {
   const dossierBytes = buildDossier(outputRoot, entryCaps);
   writeFileSync(dossierPath, dossierBytes);
-  console.log(`vespera-nightwing: wrote ${dossierPath} (${dossierBytes.byteLength} bytes)`);
+  console.log(`frosthaul: wrote ${dossierPath} (${dossierBytes.byteLength} bytes)`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   console.error(formatRefusalReport(outputRoot, 'game', entryCaps, err));

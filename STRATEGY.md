@@ -1,14 +1,11 @@
-# Strategy — Vespera Nightwing: Ashline Courier Sim (best-flight-game-20261220-1200 v2)
+# Strategy — FROSTHAUL: Per-Surface Wing Icing & De-Ice Boots (best-flight-game-20261220-1200 v3 Revisi)
 
-## Diagnosa v1 (Ronde 1: rank 3152/8650, skor judge 542.328)
-- Mekanik v1 hanya 2 misi generik ("lewati 8 ring lalu landing") tanpa sistem penerbangan yang saling terkait (tanpa kargo/berat dinamis, tanpa kerusakan 5-part yang memengaruhi aerodinamika, tanpa kartu keputusan taktis push-vs-divert, tanpa radar/cuaca abu vulkanik dinamis).
-- Contact sheet v1 kehilangan keterbacaan di ukuran kecil karena pesawat terlalu gelap/kecil, angka jarak target tidak konsisten antara panel atas dan bawah, dan teks HUD 10–12 px hilang saat diperkecil.
-- Entry top-5 flight game (contoh Rank 3 FELLDROP 878k, Rank 1 TINKERWING 904k, Rank 2 WHISTLESTRIP 884k) memenangkan pairwise berkat sistem sebab-akibat nyata yang langsung terbaca di screenshot + kedalaman simulasi di source outline.
+## Diagnosa Revisi (Ronde 1: rank 3152/8650, skor judge 542.328)
+- Entry lama `Vespera Nightwing` (malam + 8 ring + landing generik) mentok di win rate 54,2% dan poin 6 audit melarang keras mengulang tema malam/ring/HUD kosmetik.
+- Patokan final edisi 19 Des: rank 1 = 904.211 (`TINKERWING`), rank 5 = 857.787 (`FELLDROP`). Pola entry top: mechanic sebab-akibat fisik langsung terbaca di cover 1 frame + judul memuat mechanic & skala terukur + generator konten nyata di outline source.
 
-## Perubahan Sekelas Revisi v2
-1. **Kedalaman Simulasi Penerbangan (campaign.js + flight-model.js)**: 3 airframe berbeda (`NW-7 KESTREL`, `NW-9 PETREL`, `NX-4 ALBATROSS`), 6 sortie malam, 3 kondisi cuaca (`Moonlit`, `Ash Squall`, `Harbor Crosswind`), sistem berat kargo dinamis + emergency ballast drop (`SPACE` menurunkan stall speed & menambah climb), `FLAPS` (`F`: UP/15°/30°), sistem kerusakan 5-part airframe (`ENG`, `L WNG`, `R WNG`, `TAIL`, `GEAR`) yang mengubah gaya angkat & tarikan haluan, serta Kartu Keputusan Taktis (`1` Push Caldera RWY 27 vs `2` Divert Beacon Reef RWY 01).
-2. **Lompatan Visual & Keterbacaan Contact Sheet (renderer.js + terrain.js + instruments.js)**:
-   - Pesawat jauh lebih besar dengan livery kontras krem-merah/emas, sayap tinggi ber-strut, 2 baling-baling berputar, flap bergerak, gear jelas, serta lampu navigasi/strobe memantul di malam.
-   - Dunia kepulauan malam lebih kaya & terang terbaca: 3 runway (RWY 09 Port Vespera, RWY 27 Caldera Bay, RWY 01/19 Beacon Reef), mercusuar berputar, menara ATC, kapal malam, front abu vulkanik bergerak, dan kaldera Mount Vespera membara.
-   - HUD satu sumber target (memperbaiki bug beda jarak), angka utama super besar, 6-dial analog + gauge mesin RPM/EGT/OIL/FUEL, panel kerusakan & kargo, Radar Kepulauan, Radio Calls, dan Kartu Keputusan Taktis.
-3. **Outline Source & Gate Transkrip**: Modular ES files (`math3d.js`, `campaign.js`, `flight-model.js`, `terrain.js`, `renderer.js`, `instruments.js`, `audio.js`, `main.js`, `style.css`), 4 screenshot baru yang memamerkan semua sistem, link bounty di README.md, About GitHub menyebut `make.fun`, dan bundle sesi revisi murni (>95% authored lines).
+## Perubahan Sekelas Revisi (FROSTHAUL)
+1. **Mechanic Unik 1-Frame (Per-Surface Ice Accretion & De-Ice Boots)**: Model akresi es independen pada 5 permukaan (`leftWing`, `rightWing`, `tail`, `cowl`, `canopy`) di dalam icing front beku; es menurunkan `Cl` hingga -34%, menaikkan drag hingga +50%, menaikkan **LIVE STALL SPEED** +18–22 KT secara real-time, memicu tarikan sayap asimetris & buffet stall, sementara **DE-ICE BOOTS `[E]`** (strips amber menyala di leading edge + rontokan es 3D) dan **WARM INVERSION SLOT** (+3°C OAT di ketinggian inversi) memberi pilihan taktis nyata.
+2. **Judul & Skala Terukur Nyata (`game/src/sorties.js`)**: `6 Airframes × 4 Icing Fronts × 5 Payloads × 4 Wind Regimes = 480 Sorties` deterministik (`FH-0001`..`FH-0480`). Setiap kombinasi menghasilkan seed, massa kargo, profil termal, koridor waypoint, dan karakteristik angin berbeda.
+3. **Konsekuensi Fisik Terlihat di HUD & Screenshot**: Panel kiri menampilkan live stall speed (`BASE 64 + ICE +18 KT`) + margin bar merah; panel kanan menampilkan matriks es 5 permukaan + status pneumatic boots + tangga termal OAT; mode Cockpit (`C`) menampilkan kristal frost dendritik nyata di kaca yang mencair saat Windshield Heat `[H]` menyala.
+4. **4 Screenshot Menutup Loop Mechanic**: (1) cover = akresi es tebal + de-ice boots amber menyala di tengah badai kutub, (2) cockpit = frost kaca + 6 dial + keputusan taktis push/divert, (3) konsekuensi = asymmetric wing drop stall buffet saat turun ke lapisan hangat +3°C sambil merontokkan es, (4) selesai = approach bersih di Glacier Port RWY 22 membuktikan pemulihan stall margin.
